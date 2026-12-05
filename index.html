@@ -16,6 +16,7 @@
             --accent-blue: #3b82f6;
             --accent-green: #10b981;
             --accent-purple: #8b5cf6;
+            --accent-amber: #f59e0b;
             --border-color: #e2e8f0;
             --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.12);
@@ -140,6 +141,7 @@
 
         .portal-card.monate::before { background-color: var(--accent-blue); }
         .portal-card.wochen::before { background-color: var(--accent-green); }
+        .portal-card.rekorde::before { background-color: var(--accent-amber); }
 
         .portal-card:hover {
             transform: translateY(-4px);
@@ -196,6 +198,43 @@
 
         .portal-card:hover .card-btn {
             filter: brightness(1.1);
+        }
+
+        .rekorde-banner {
+            margin-top: 25px;
+        }
+
+        .portal-card.rekorde-card {
+            padding: 22px 26px;
+            flex-direction: row;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .portal-card.rekorde-card .card-icon {
+            margin-bottom: 0;
+            font-size: 2.2rem;
+        }
+
+        .portal-card.rekorde-card .card-title {
+            margin-bottom: 4px;
+        }
+
+        .portal-card.rekorde-card .card-desc {
+            margin-bottom: 0;
+        }
+
+        .rekorde-link-label {
+            font-weight: 700;
+            color: var(--accent-amber);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .portal-card.rekorde-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
 
         /* --- MODAL --- */
@@ -380,6 +419,20 @@
             </div>
             <button type="button" id="open-kw-modal-btn" class="card-btn">Zu den Wochenberichten &rarr;</button>
         </div>
+    </div>
+
+    <!-- All-Time-Rekorde -->
+    <div class="rekorde-banner">
+        <a href="rekorde.html" class="portal-card rekorde rekorde-card" aria-label="All-Time-Rekorde öffnen">
+            <div class="card-icon">🏆</div>
+            <div style="flex-grow: 1;">
+                <div class="card-title">All-Time-Rekorde &amp; Bestenliste</div>
+                <div class="card-desc">
+                    Absolute Stationsrekorde (Höchst-/Tiefstwerte, stärkste Böen, Regenrekorde, Blitze) über den gesamten Messzeitraum.
+                </div>
+            </div>
+            <div class="rekorde-link-label">Ansehen &rarr;</div>
+        </a>
     </div>
 </div>
 
@@ -586,7 +639,5 @@
     });
 </script>
 
-</body>
-</html>
 </body>
 </html>
