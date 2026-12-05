@@ -15,6 +15,7 @@
             --text-muted: #64748b;
             --accent-blue: #3b82f6;
             --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
             --border-color: #e2e8f0;
             --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.12);
@@ -46,7 +47,7 @@
 
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .header h1 {
@@ -59,6 +60,50 @@
             margin: 0;
             color: var(--text-muted);
             font-size: 1.1rem;
+        }
+
+        /* --- JAHRESAUSWAHL --- */
+        .year-selector-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .year-selector-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .year-select {
+            min-width: 150px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .year-select:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
         }
 
         .selection-grid {
@@ -300,7 +345,15 @@
 <div class="container">
     <div class="header">
         <h1>Wetterstation Garten</h1>
-        <p>Wähle den gewünschten Auswertungszeitraum</p>
+        <p>Wähle zuerst das Jahr und anschließend den gewünschten Auswertungszeitraum</p>
+    </div>
+
+    <!-- Jahresauswahl vor den Auswertungskacheln -->
+    <div class="year-selector-box">
+        <label for="jahr-select" class="year-selector-label">
+            <span>📆 Auswertungsjahr:</span>
+        </label>
+        <select id="jahr-select" class="year-select" aria-label="Auswertungsjahr wählen"></select>
     </div>
 
     <div class="selection-grid">
@@ -308,7 +361,7 @@
         <div class="portal-card monate" id="open-monat-card" role="button" tabindex="0" aria-label="Monats- und Jahresrückblick auswählen">
             <div>
                 <div class="card-icon">📅</div>
-                <div class="card-title">Monats- & Jahreszeitenrückblicke</div>
+                <div class="card-title">Monats- &amp; Jahreszeitenrückblicke</div>
                 <div class="card-desc">
                     Große Gesamtübersichten pro Monat und Jahreszeit inklusive DWD-Klimamittelvergleich, Extremwerten und Kenntagen.
                 </div>
@@ -337,7 +390,7 @@
             <h2 id="monat-modal-title" class="modal-title">Auswertung wählen</h2>
             <button type="button" class="modal-close" data-close aria-label="Schließen">&times;</button>
         </div>
-        <p class="modal-description">Wähle den gewünschten Zeitraum aus:</p>
+        <p id="monat-modal-desc" class="modal-description">Wähle den gewünschten Zeitraum aus:</p>
         <select id="monat-select" class="custom-select"></select>
         <div class="modal-actions">
             <button type="button" class="btn-cancel" data-close>Abbrechen</button>
@@ -353,7 +406,7 @@
             <h2 id="kw-modal-title" class="modal-title">Wochenrückblick wählen</h2>
             <button type="button" class="modal-close" data-close aria-label="Schließen">&times;</button>
         </div>
-        <p class="modal-description">Wähle die gewünschte Kalenderwoche aus:</p>
+        <p id="kw-modal-desc" class="modal-description">Wähle die gewünschte Kalenderwoche aus:</p>
         <select id="kw-select" class="custom-select"></select>
         <div class="modal-actions">
             <button type="button" class="btn-cancel" data-close>Abbrechen</button>
@@ -363,6 +416,8 @@
 </div>
 
 <script>
+    const START_JAHR = 2026;
+
     /* ISO-Kalenderwoche berechnen */
     function getISOWeekData(d) {
         const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -376,99 +431,108 @@
     }
 
     const heute = new Date();
-    const aktuellesJahr = heute.getFullYear();
+    const aktuellesKalenderJahr = heute.getFullYear();
     const aktuellerMonat = heute.getMonth(); // 0 = Januar, 11 = Dezember
     const monatsNamen = [
         "Januar", "Februar", "März", "April", "Mai", "Juni",
         "Juli", "August", "September", "Oktober", "November", "Dezember"
     ];
 
-    /* Generierung der Dropdown-Optionen für abgelaufene Zeiträume (Startjahr 2026) */
-    function populateSelects() {
-        const START_JAHR = 2026;
-        const monatSelect = document.getElementById('monat-select');
+    function populateYearSelect() {
+        const jahrSelect = document.getElementById('jahr-select');
+        jahrSelect.innerHTML = "";
 
-        // 1. Abgeschlossene Monate
+        const maxJahr = Math.max(START_JAHR, aktuellesKalenderJahr);
+        for (let y = maxJahr; y >= START_JAHR; y--) {
+            jahrSelect.appendChild(new Option(String(y), String(y)));
+        }
+    }
+
+    /* Generierung der Dropdown-Optionen für das gewählte Jahr */
+    function populateSelects() {
+        const selectedYear = parseInt(document.getElementById('jahr-select').value, 10) || START_JAHR;
+        const monatSelect = document.getElementById('monat-select');
+        const kwSelect = document.getElementById('kw-select');
+
+        document.getElementById('monat-modal-desc').textContent = `Wähle den gewünschten Zeitraum für ${selectedYear}:`;
+        document.getElementById('kw-modal-desc').textContent = `Wähle die gewünschte Kalenderwoche für ${selectedYear}:`;
+
+        monatSelect.innerHTML = "";
+        kwSelect.innerHTML = "";
+
+        // 1. Abgeschlossene Monate des gewählten Jahres
         const optgroupMonate = document.createElement('optgroup');
         optgroupMonate.label = "Abgeschlossene Monate";
 
-        for (let y = aktuellesJahr; y >= START_JAHR; y--) {
-            const maxM = (y === aktuellesJahr) ? aktuellerMonat - 1 : 11;
-            for (let m = maxM; m >= 0; m--) {
-                const monatNummer = String(m + 1).padStart(2, '0');
-                const option = new Option(`${monatsNamen[m]} ${y}`, `wetter-${y}/${y}-${monatNummer}.html`);
-                optgroupMonate.appendChild(option);
-            }
+        const maxM = (selectedYear === aktuellesKalenderJahr) ? aktuellerMonat - 1 : 11;
+        for (let m = maxM; m >= 0; m--) {
+            const monatNummer = String(m + 1).padStart(2, '0');
+            const option = new Option(
+                `${monatsNamen[m]} ${selectedYear}`,
+                `wetter-${selectedYear}/${selectedYear}-${monatNummer}.html`
+            );
+            optgroupMonate.appendChild(option);
         }
         if (optgroupMonate.children.length > 0) {
             monatSelect.appendChild(optgroupMonate);
         }
 
-        // 2. Abgeschlossene meteorologische Jahreszeiten
-        // Format: wetter-YYYY/YYYY-fruhling.html, YYYY-sommer.html, YYYY-herbst.html, YYYY-winter.html
+        // 2. Abgeschlossene meteorologische Jahreszeiten des gewählten Jahres
         const optgroupJahreszeiten = document.createElement('optgroup');
         optgroupJahreszeiten.label = "Abgeschlossene Jahreszeiten";
 
-        for (let y = aktuellesJahr; y >= START_JAHR; y--) {
-            // Herbst (Sept - Nov, abgeschlossen ab 1. Dez -> Monat >= 11)
-            if (y < aktuellesJahr || aktuellerMonat >= 11) {
-                optgroupJahreszeiten.appendChild(new Option(`Herbst ${y}`, `wetter-${y}/${y}-herbst.html`));
-            }
-            // Sommer (Juni - Aug, abgeschlossen ab 1. Sept -> Monat >= 8)
-            if (y < aktuellesJahr || aktuellerMonat >= 8) {
-                optgroupJahreszeiten.appendChild(new Option(`Sommer ${y}`, `wetter-${y}/${y}-sommer.html`));
-            }
-            // Frühling (März - Mai, abgeschlossen ab 1. Juni -> Monat >= 5)
-            if (y < aktuellesJahr || aktuellerMonat >= 5) {
-                optgroupJahreszeiten.appendChild(new Option(`Frühling ${y}`, `wetter-${y}/${y}-fruhling.html`));
-            }
-            // Winter (Dez - Feb, abgeschlossen ab 1. März -> Monat >= 2)
-            if (y < aktuellesJahr || aktuellerMonat >= 2) {
-                optgroupJahreszeiten.appendChild(new Option(`Winter ${y}`, `wetter-${y}/${y}-winter.html`));
-            }
+        if (selectedYear < aktuellesKalenderJahr || aktuellerMonat >= 11) {
+            optgroupJahreszeiten.appendChild(new Option(`Herbst ${selectedYear}`, `wetter-${selectedYear}/${selectedYear}-herbst.html`));
+        }
+        if (selectedYear < aktuellesKalenderJahr || aktuellerMonat >= 8) {
+            optgroupJahreszeiten.appendChild(new Option(`Sommer ${selectedYear}`, `wetter-${selectedYear}/${selectedYear}-sommer.html`));
+        }
+        if (selectedYear < aktuellesKalenderJahr || aktuellerMonat >= 5) {
+            optgroupJahreszeiten.appendChild(new Option(`Frühling ${selectedYear}`, `wetter-${selectedYear}/${selectedYear}-fruhling.html`));
+        }
+        if (selectedYear < aktuellesKalenderJahr || aktuellerMonat >= 2) {
+            optgroupJahreszeiten.appendChild(new Option(`Winter ${selectedYear}`, `wetter-${selectedYear}/${selectedYear}-winter.html`));
         }
 
         if (optgroupJahreszeiten.children.length > 0) {
             monatSelect.appendChild(optgroupJahreszeiten);
         }
 
-        // 3. Abgeschlossene Jahre (Jahresrückblicke ab 2026)
-        const optgroupJahre = document.createElement('optgroup');
-        optgroupJahre.label = "Jahresrückblicke";
-
-        for (let y = aktuellesJahr - 1; y >= START_JAHR; y--) {
-            optgroupJahre.appendChild(new Option(`Jahresrückblick ${y}`, `wetter-${y}/jahr-${y}.html`));
-        }
-        if (optgroupJahre.children.length > 0) {
+        // 3. Jahresrückblick (nur für abgeschlossene Jahre)
+        if (selectedYear < aktuellesKalenderJahr) {
+            const optgroupJahre = document.createElement('optgroup');
+            optgroupJahre.label = "Jahresrückblick";
+            optgroupJahre.appendChild(new Option(`Jahresrückblick ${selectedYear}`, `wetter-${selectedYear}/jahr-${selectedYear}.html`));
             monatSelect.appendChild(optgroupJahre);
         }
 
-        // Fallback
+        // Fallback für Monats-/Jahreszeiten-Select
         if (monatSelect.children.length === 0) {
-            monatSelect.appendChild(new Option("Keine abgeschlossenen Berichte verfügbar.", ""));
+            monatSelect.appendChild(new Option("Keine abgeschlossenen Berichte für dieses Jahr verfügbar.", ""));
         }
 
-        // 4. Wochenauswahl
-        const kwSelect = document.getElementById('kw-select');
+        // 4. Wochenauswahl für das gewählte Jahr
         const vorSiebenTagen = new Date(heute.getTime() - 7 * 24 * 60 * 60 * 1000);
         const { week: maxKW, year: kwJahr } = getISOWeekData(vorSiebenTagen);
 
-        // Generiert Wochen vom aktuellen Stand rückwärts bis KW 1 des START_JAHRs (2026)
-        for (let y = kwJahr; y >= START_JAHR; y--) {
-            const startKW = (y === kwJahr) ? maxKW : 52;
+        let startKW = 52;
+        if (selectedYear === kwJahr) {
+            startKW = maxKW;
+        } else if (selectedYear > kwJahr) {
+            startKW = 0;
+        }
 
-            for (let kw = startKW; kw >= 1; kw--) {
-                const option = new Option(
-                    `Kalenderwoche ${kw} (${y})`,
-                    `wochen-${y}/KW${kw}.html`
-                );
-                kwSelect.appendChild(option);
-            }
+        for (let kw = startKW; kw >= 1; kw--) {
+            const option = new Option(
+                `Kalenderwoche ${kw} (${selectedYear})`,
+                `wochen-${selectedYear}/KW${kw}.html`
+            );
+            kwSelect.appendChild(option);
         }
 
         // Fallback für KW-Select
         if (kwSelect.children.length === 0) {
-            kwSelect.appendChild(new Option("Keine abgeschlossenen Wochen verfügbar.", ""));
+            kwSelect.appendChild(new Option("Keine abgeschlossenen Wochen für dieses Jahr verfügbar.", ""));
         }
     }
 
@@ -480,6 +544,7 @@
         const confirmBtn = document.getElementById(confirmBtnId);
 
         function open() {
+            populateSelects();
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
             select.focus();
@@ -513,11 +578,15 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        populateYearSelect();
         populateSelects();
+        document.getElementById('jahr-select').addEventListener('change', populateSelects);
         initModal('monat-modal', 'open-monat-card', 'monat-select', 'confirm-monat-modal-btn');
         initModal('kw-modal', 'open-kw-card', 'kw-select', 'confirm-kw-modal-btn');
     });
 </script>
 
+</body>
+</html>
 </body>
 </html>
