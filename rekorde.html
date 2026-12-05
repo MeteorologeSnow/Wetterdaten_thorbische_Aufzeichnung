@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-Time-Rekorde – Wetterstation Garten</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-amber: #f59e0b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode {
+            --bg-main: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 32px 20px;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: var(--accent-blue);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: filter 0.2s ease;
+        }
+
+        .btn-back:hover {
+            filter: brightness(1.08);
+        }
+
+        .theme-btn {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 9px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .header {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .rekorde-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .rekord-karte {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-amber);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+        }
+
+        .rekord-karte:hover {
+            transform: translateY(-3px);
+        }
+
+        .rekord-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .rekord-icon {
+            font-size: 1.35rem;
+        }
+
+        .rekord-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .rekord-wert {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .rekord-datum {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a href="index.html" class="btn-back">&larr; Zurück zur Startseite</a>
+            <button type="button" id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span> <span id="theme-label">Dunkel</span>
+            </button>
+        </div>
+
+        <div class="header">
+            <h1>🏆 All-Time-Rekorde der Wetterstation</h1>
+            <p>Ewige Bestenliste aller bisherigen Messwerte &middot; Ausgewerteter Zeitraum: <b>01.07.2025 – 30.11.2026 (518 Messtage)</b></p>
+        </div>
+
+        <div class="rekorde-grid">
+            
+    <div class="rekord-karte" style="border-left-color: #ef4444;">
+        <div class="rekord-top">
+            <span class="rekord-icon">🔥</span>
+            <span class="rekord-label">Höchste Temperatur</span>
+        </div>
+        <div class="rekord-wert">(38.80 ± 0.58) °C</div>
+        <div class="rekord-datum">am 26.06.2026 15:40 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #3b82f6;">
+        <div class="rekord-top">
+            <span class="rekord-icon">❄️</span>
+            <span class="rekord-label">Tiefste Temperatur</span>
+        </div>
+        <div class="rekord-wert">(-8.4 ± 1.2) °C</div>
+        <div class="rekord-datum">am 11.01.2026 03:25 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #f59e0b;">
+        <div class="rekord-top">
+            <span class="rekord-icon">💨</span>
+            <span class="rekord-label">Stärkste Windböe</span>
+        </div>
+        <div class="rekord-wert">(55.1 ± 1.9) km/h</div>
+        <div class="rekord-datum">am 30.07.2026 13:25 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #0284c7;">
+        <div class="rekord-top">
+            <span class="rekord-icon">🌧️</span>
+            <span class="rekord-label">Nassester Tag</span>
+        </div>
+        <div class="rekord-wert">(40.9 ± 1.7) L/m²</div>
+        <div class="rekord-datum">am 31.07.2025</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #10b981;">
+        <div class="rekord-top">
+            <span class="rekord-icon">📈</span>
+            <span class="rekord-label">Höchster Luftdruck</span>
+        </div>
+        <div class="rekord-wert">(1035.3 ± 2.9) hPa</div>
+        <div class="rekord-datum">am 11.10.2025 08:20 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #6366f1;">
+        <div class="rekord-top">
+            <span class="rekord-icon">📉</span>
+            <span class="rekord-label">Tiefster Luftdruck</span>
+        </div>
+        <div class="rekord-wert">(975.3 ± 2.9) hPa</div>
+        <div class="rekord-datum">am 12.02.2026 08:40 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #eab308;">
+        <div class="rekord-top">
+            <span class="rekord-icon">☀️</span>
+            <span class="rekord-label">Höchster UV-Index</span>
+        </div>
+        <div class="rekord-wert">14.000 ± 0.029</div>
+        <div class="rekord-datum">am 29.07.2025 15:10 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #e11d48;">
+        <div class="rekord-top">
+            <span class="rekord-icon">🥵</span>
+            <span class="rekord-label">Max. Hitzestress (WBGT)</span>
+        </div>
+        <div class="rekord-wert">(35.90 ± 0.23) °C</div>
+        <div class="rekord-datum">am 27.06.2026 15:05 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #8b5cf6;">
+        <div class="rekord-top">
+            <span class="rekord-icon">⚡</span>
+            <span class="rekord-label">Nahester Blitz</span>
+        </div>
+        <div class="rekord-wert">1.0 km</div>
+        <div class="rekord-datum">am 02.05.2026 18:05 Uhr</div>
+    </div>
+    
+
+    <div class="rekord-karte" style="border-left-color: #7c3aed;">
+        <div class="rekord-top">
+            <span class="rekord-icon">⛈️</span>
+            <span class="rekord-label">Meiste Blitze / Tag</span>
+        </div>
+        <div class="rekord-wert">1301 Blitze</div>
+        <div class="rekord-datum">am 29.05.2026</div>
+    </div>
+    
+        </div>
+    </div>
+
+    <script>
+        function applyThemeUI(isDark) {
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('theme-label').textContent = isDark ? 'Hell' : 'Dunkel';
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            applyThemeUI(isDark);
+        }
+
+        (function initTheme() {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = saved === 'dark' || (!saved && prefersDark);
+            if (isDark) document.body.classList.add('dark-mode');
+            applyThemeUI(isDark);
+        })();
+    </script>
+</body>
+</html>
