@@ -483,6 +483,11 @@
         };
     }
 
+    /* Anzahl der ISO-Kalenderwochen eines Jahres (52 oder 53) */
+    function getISOWeeksInYear(year) {
+        return getISOWeekData(new Date(Date.UTC(year, 11, 28))).week;
+    }
+
     const heute = new Date();
     const aktuellesKalenderJahr = heute.getFullYear();
     const aktuellerMonat = heute.getMonth(); // 0 = Januar, 11 = Dezember
@@ -564,13 +569,13 @@
             monatSelect.appendChild(new Option("Keine abgeschlossenen Berichte für dieses Jahr verfügbar.", ""));
         }
 
-        // 4. Wochenauswahl für das gewählte Jahr
+        // 4. Wochenauswahl für das gewählte Jahr (ISO-8601, inkl. KW 53 bei Bedarf)
         const vorSiebenTagen = new Date(heute.getTime() - 7 * 24 * 60 * 60 * 1000);
         const { week: maxKW, year: kwJahr } = getISOWeekData(vorSiebenTagen);
 
-        let startKW = 52;
+        let startKW = getISOWeeksInYear(selectedYear);
         if (selectedYear === kwJahr) {
-            startKW = maxKW;
+            startKW = Math.min(startKW, maxKW);
         } else if (selectedYear > kwJahr) {
             startKW = 0;
         }
