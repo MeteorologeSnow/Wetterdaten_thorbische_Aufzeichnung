@@ -555,7 +555,7 @@
         if (selectedYear < aktuellesKalenderJahr) {
             const optgroupJahre = document.createElement('optgroup');
             optgroupJahre.label = "Jahresrückblick";
-            optgroupJahre.appendChild(new Option(`Jahresrückblick ${selectedYear}`, `wetter-${selectedYear}/jahr-${selectedYear}.html`));
+            optgroupJahre.appendChild(new Option(`Jahresrückblick ${selectedYear}`, `wetter-${selectedYear}/${selectedYear}-jahr.html`));
             monatSelect.appendChild(optgroupJahre);
         }
 
